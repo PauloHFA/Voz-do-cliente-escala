@@ -1,0 +1,58 @@
+# Manifesto formal de licenças das bases de dados
+# Regra: Nenhuma base com commercial_use_allowed=false pode ser distribuída em produto comercial.
+
+datasets:
+  olist:
+    name: "Brazilian E-Commerce Public Dataset by Olist"
+    source: "Kaggle (olistbr/brazilian-ecommerce)"
+    license: "CC BY-NC-SA 4.0"
+    commercial_use_allowed: false
+    portfolio_demo_allowed: true
+    contains_free_text: true
+    language: "pt-BR"
+    pii_risk: "medium"
+    notes: "Uso estritamente não comercial (portfólio, testes e conjunto de ouro). Requer remoção de PII antes de envio a LLM ou publicação."
+
+  consumidor_gov:
+    name: "Dados Abertos Consumidor.gov.br (Senacon / MJSP)"
+    source: "dados.gov.br / consumidor.gov.br"
+    license: "CC BY 4.0"
+    commercial_use_allowed: true
+    portfolio_demo_allowed: true
+    contains_free_text: false
+    language: "pt-BR"
+    pii_risk: "low"
+    notes: "Base estruturada e anonimizada na origem. Confirmar colunas no dicionário de dados oficial antes da ingestão."
+
+  amazon_2023:
+    name: "Amazon Reviews 2023 (McAuley Lab)"
+    source: "amazon-reviews-2023.github.io / Hugging Face"
+    license: "Pesquisa / Termos específicos do projeto"
+    commercial_use_allowed: false
+    portfolio_demo_allowed: true
+    contains_free_text: true
+    language: "en"
+    pii_risk: "low"
+    notes: "Usado exclusivamente no MVP para benchmark de escala/volume. Revisar termos do projeto antes de qualquer uso comercial."
+
+  b2w_reviews01:
+    name: "B2W-Reviews01"
+    source: "Americanas / corpus acadêmico PT-BR"
+    license: "Verificar versão anonimizada e licença vigente"
+    commercial_use_allowed: false
+    portfolio_demo_allowed: true
+    contains_free_text: true
+    language: "pt-BR"
+    pii_risk: "medium"
+    notes: "Opcional pós-MVP. Utilizar apenas a versão anonimizada conforme discussão LGPD."
+
+  client_upload:
+    name: "Dados Proprietários do Cliente (SAC / NPS / Marketplaces)"
+    source: "Exportação direta ou API oficial com credenciais do cliente"
+    license: "Proprietária do Cliente (DPA / Contrato)"
+    commercial_use_allowed: true
+    portfolio_demo_allowed: false
+    contains_free_text: true
+    language: "pt-BR"
+    pii_risk: "high"
+    notes: "Proibido scraping de terceiros. Obrigatório passar pelo módulo LGPD antes de qualquer LLM."

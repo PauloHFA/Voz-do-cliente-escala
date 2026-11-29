@@ -1,0 +1,55 @@
+# Configuração principal do pipeline — Voz do Cliente em Escala
+
+project:
+  name: "Voz do Cliente em Escala"
+  version: "0.1.0"
+  random_seed: 42
+  sample_bias_disclaimer: >
+    Aviso de viés de amostra: avaliações espontâneas e reclamações concentram-se
+    nos extremos de satisfação (clientes muito satisfeitos ou muito insatisfeitos)
+    e não representam a distribuição completa da base de clientes.
+
+paths:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  golden_set_dir: "data/golden_set"
+  processed_dir: "data/processed"
+  benchmarks_dir: "data/benchmarks"
+
+privacy:
+  enable_presidio: false # Ative true após instalar o extra [lgpd] e pt_core_news_md
+  redact_names: true
+  redact_cpf_cnpj: true
+  redact_phones: true
+  redact_emails: true
+  redact_cep_addresses: true
+  redact_order_ids: true
+  block_llm_on_unredacted_pii: true
+
+topics:
+  backend: "auto" # "bertopic" (se [ml] instalado), "tfidf_kmeans" (rápido em CPU) ou "auto"
+  embedding_model: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  min_cluster_size: 25
+  n_clusters_fallback: 12
+  top_terms_per_topic: 8
+  sample_docs_per_topic: 5
+
+classification:
+  backend: "hybrid" # "hybrid" (classificador leve + fallback LLM) ou "local_only"
+  confidence_threshold: 0.72
+  max_llm_fallback_ratio: 0.25 # Teto de segurança para orçamento em lote
+  batch_size: 256
+  sarcasm_routes_to_llm: true
+
+alerts:
+  period_freq: "W" # Semanal ("W") ou mensal ("M")
+  baseline_windows: 4 # Número de períodos anteriores usados como linha de base
+  min_volume_threshold: 10 # Volume mínimo no período para disparar alerta
+  pct_increase_threshold: 0.35 # +35% de aumento de menções negativas
+  zscore_threshold: 1.8
+
+benchmark:
+  sample_size: 10000
+  llm_pure_avg_input_tokens: 150
+  llm_pure_avg_output_tokens: 100
+  target_scale_reviews: 1000000

@@ -1,0 +1,501 @@
+review_id,rating,text_clean,true_aspect,true_secondary_aspects,true_sentiment,is_sarcasm_or_slang,notes
+demo_olist_002048,1.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000854,2.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002457,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001761,2.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002000,2.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001500,1.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000347,2.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001550,1.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000558,1.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_002341,1.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001438,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_002140,2.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001715,1.0,Tive que pedir estorno porque a loja ignorou minhas mensagens no suporte.,atendimento,"",negativo,0,preenchido via demo
+demo_olist_000212,1.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa. Podem me ligar no [TELEFONE] ou mandar email para [EMAIL].",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001073,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001411,1.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000595,2.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000164,1.0,"Nota fiscal veio com valor errado, péssimo custo-benefício.",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_001486,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001217,1.0,"Produto veio quebrado e com defeito logo no primeiro uso, qualidade péssima.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000460,2.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_002177,2.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001671,2.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_001367,1.0,"Ótimo produto para jogar direto no lixo, que beleza de qualidade kkk.",qualidade_produto,"",negativo,1,preenchido via demo
+demo_olist_002064,1.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000428,1.0,"Produto veio quebrado e com defeito logo no primeiro uso, qualidade péssima.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001125,1.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002379,1.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000049,2.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_002199,1.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000284,2.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001637,1.0,"Produto veio quebrado e com defeito logo no primeiro uso, qualidade péssima.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001829,2.0,"Nota fiscal veio com valor errado, péssimo custo-benefício.",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_000799,2.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002458,1.0,"Chegou super rápido... só que em outro século né, que piada essa transportadora.",entrega,"",negativo,1,preenchido via demo
+demo_olist_001820,1.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002001,1.0,"Ótimo produto para jogar direto no lixo, que beleza de qualidade kkk.",qualidade_produto,"",negativo,1,preenchido via demo
+demo_olist_001101,1.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_001414,1.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_002025,1.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_002157,2.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000510,1.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001238,1.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001539,1.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_000225,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001123,1.0,Tive que pedir estorno porque a loja ignorou minhas mensagens no suporte.,atendimento,"",negativo,0,preenchido via demo
+demo_olist_001669,1.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001511,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001933,2.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000728,1.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001908,1.0,"Produto veio quebrado e com defeito logo no primeiro uso, qualidade péssima.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001305,2.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001219,1.0,"Parabéns pela agilidade, só demorou 40 dias pra entregar, uma maravilha sqn kkkk. Fale com [PESSOA] pelo contato [EMAIL].",entrega,"",negativo,1,preenchido via demo
+demo_olist_002059,1.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_001626,2.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000562,1.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_001902,1.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000593,2.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001690,2.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000283,1.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001695,1.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_002417,2.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro. Fale com [PESSOA] pelo contato [EMAIL].",entrega,"",negativo,0,preenchido via demo
+demo_olist_000028,2.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002407,2.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_002411,1.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001662,1.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001569,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002060,2.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000809,1.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000198,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000333,1.0,"Nota 10 pra enrolação do SAC, adorei esperar duas semanas sem resposta, só que não.",atendimento,"",negativo,1,preenchido via demo
+demo_olist_002429,1.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002188,1.0,"Produto veio quebrado e com defeito logo no primeiro uso, qualidade péssima.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000475,1.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000588,2.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001225,1.0,Tive que pedir estorno porque a loja ignorou minhas mensagens no suporte.,atendimento,"",negativo,0,preenchido via demo
+demo_olist_000249,1.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000893,1.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_002468,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000964,1.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001720,1.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_001112,1.0,"Chegou super rápido... só que em outro século né, que piada essa transportadora. Podem me ligar no [TELEFONE] ou mandar email para [EMAIL].",entrega,"",negativo,1,preenchido via demo
+demo_olist_000587,1.0,Achei o preço muito caro pelo que oferece e ainda teve cobrança errada na fatura.,preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_000859,1.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000251,1.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001106,2.0,"Nota 10 pra enrolação do SAC, adorei esperar duas semanas sem resposta, só que não.",atendimento,"",negativo,1,preenchido via demo
+demo_olist_000909,2.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001038,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000102,2.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001700,1.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção. Moro na [ENDERECO], [CEP], [PEDIDO].",embalagem,"",negativo,0,preenchido via demo
+demo_olist_002275,2.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000482,1.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001937,1.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001597,1.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002116,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001440,1.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000481,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001856,1.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000830,2.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000665,1.0,"Nota 10 pra enrolação do SAC, adorei esperar duas semanas sem resposta, só que não.",atendimento,"",negativo,1,preenchido via demo
+demo_olist_001819,1.0,"Nota fiscal veio com valor errado, péssimo custo-benefício.",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_001087,1.0,"Veio danificado e faltando peça, qualidade horrível.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000259,1.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000775,2.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_002365,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000801,2.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002219,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002459,1.0,"Nota 10 pra enrolação do SAC, adorei esperar duas semanas sem resposta, só que não.",atendimento,"",negativo,1,preenchido via demo
+demo_olist_001916,1.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001227,1.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001837,1.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001747,1.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_002497,1.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro. Fale com [PESSOA] pelo contato [EMAIL].",entrega,"",negativo,0,preenchido via demo
+demo_olist_001646,2.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção. Moro na [ENDERECO], [CEP], [PEDIDO].",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000890,1.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000931,1.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001373,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_002427,2.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001697,1.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000975,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001035,2.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001221,1.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001766,1.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000046,1.0,"Veio danificado e faltando peça, qualidade horrível.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_002315,1.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa. Meu nome é [PESSOA], CPF [CPF], telefone [TELEFONE].",entrega,"",negativo,0,preenchido via demo
+demo_olist_002378,2.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002077,2.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001018,1.0,"Parabéns pela agilidade, só demorou 40 dias pra entregar, uma maravilha sqn kkkk.",entrega,"",negativo,1,preenchido via demo
+demo_olist_000236,1.0,"Veio danificado e faltando peça, qualidade horrível. Podem me ligar no [TELEFONE] ou mandar email para [EMAIL].",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001707,2.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001151,2.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001237,1.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001692,1.0,"Nota fiscal veio com valor errado, péssimo custo-benefício.",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_002318,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001121,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001329,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000729,1.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001292,1.0,Tive que pedir estorno porque a loja ignorou minhas mensagens no suporte.,atendimento,"",negativo,0,preenchido via demo
+demo_olist_002348,1.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001753,1.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa. Meu nome é [PESSOA], CPF [CPF], telefone [TELEFONE].",entrega,"",negativo,0,preenchido via demo
+demo_olist_001683,2.0,"Nota fiscal veio com valor errado, péssimo custo-benefício.",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_000878,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001163,2.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000673,1.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_001577,2.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_000800,1.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001385,1.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000386,1.0,"Veio danificado e faltando peça, qualidade horrível.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001525,1.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde. Fale com [PESSOA] pelo contato [EMAIL].",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001989,2.0,Tive que pedir estorno porque a loja ignorou minhas mensagens no suporte.,atendimento,"",negativo,0,preenchido via demo
+demo_olist_000172,1.0,"Veio danificado e faltando peça, qualidade horrível.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000026,1.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000979,1.0,Achei o preço muito caro pelo que oferece e ainda teve cobrança errada na fatura.,preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_001136,1.0,"Achei o preço muito caro pelo que oferece e ainda teve cobrança errada na fatura. Moro na [ENDERECO], [CEP], [PEDIDO].",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_000956,1.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000951,1.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000059,1.0,"Nota fiscal veio com valor errado, péssimo custo-benefício.",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_000451,1.0,Tive que pedir estorno porque a loja ignorou minhas mensagens no suporte.,atendimento,"",negativo,0,preenchido via demo
+demo_olist_001488,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio. Fale com [PESSOA] pelo contato [EMAIL].",entrega,"",negativo,0,preenchido via demo
+demo_olist_000358,2.0,"Veio danificado e faltando peça, qualidade horrível.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000311,1.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000926,1.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000900,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001220,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001233,1.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001075,1.0,Tive que pedir estorno porque a loja ignorou minhas mensagens no suporte.,atendimento,"",negativo,0,preenchido via demo
+demo_olist_001558,1.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000309,1.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001914,1.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000825,2.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002180,2.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_002397,1.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000954,2.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002351,2.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_002366,2.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000629,1.0,"Parabéns pela agilidade, só demorou 40 dias pra entregar, uma maravilha sqn kkkk.",entrega,"",negativo,1,preenchido via demo
+demo_olist_001940,1.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_002003,2.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001287,1.0,"Produto veio quebrado e com defeito logo no primeiro uso, qualidade péssima.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000908,2.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000724,1.0,Tive que pedir estorno porque a loja ignorou minhas mensagens no suporte.,atendimento,"",negativo,0,preenchido via demo
+demo_olist_001415,2.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000337,1.0,"Chegou super rápido... só que em outro século né, que piada essa transportadora.",entrega,"",negativo,1,preenchido via demo
+demo_olist_001310,1.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000627,1.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001480,2.0,Tive que pedir estorno porque a loja ignorou minhas mensagens no suporte.,atendimento,"",negativo,0,preenchido via demo
+demo_olist_000201,1.0,"Veio danificado e faltando peça, qualidade horrível.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001277,1.0,Tive que pedir estorno porque a loja ignorou minhas mensagens no suporte.,atendimento,"",negativo,0,preenchido via demo
+demo_olist_001557,1.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001138,1.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001816,1.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001495,1.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_002249,2.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001295,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000811,1.0,"Veio danificado e faltando peça, qualidade horrível.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_002298,2.0,Achei o preço muito caro pelo que oferece e ainda teve cobrança errada na fatura.,preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_001293,2.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000868,1.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000969,1.0,Achei o preço muito caro pelo que oferece e ainda teve cobrança errada na fatura.,preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_001917,1.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000316,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_001351,3.0,"Nota fiscal veio com valor errado, péssimo custo-benefício.",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_002200,3.0,Tive que pedir estorno porque a loja ignorou minhas mensagens no suporte.,atendimento,"",negativo,0,preenchido via demo
+demo_olist_002399,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_001095,3.0,"Veio danificado e faltando peça, qualidade horrível.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000765,3.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa. Moro na [ENDERECO], [CEP], [PEDIDO].",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000109,3.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000486,3.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002466,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_000576,3.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001751,3.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000034,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_000487,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_000219,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_000974,3.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000277,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_000376,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_000808,3.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_002439,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_001868,3.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000805,3.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000905,3.0,"Demorou horrores para chegar, prazo completamente desrespeitado. Moro na [ENDERECO], [CEP], [PEDIDO].",entrega,"",negativo,0,preenchido via demo
+demo_olist_001808,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_000010,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_000522,3.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000971,3.0,Achei o preço muito caro pelo que oferece e ainda teve cobrança errada na fatura.,preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_001294,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_002471,3.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000374,3.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000822,3.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002203,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_000443,3.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001534,3.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_002074,3.0,"Nota fiscal veio com valor errado, péssimo custo-benefício.",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_001455,3.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_000769,3.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_000285,3.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000696,3.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000670,3.0,"Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento. Moro na [ENDERECO], [CEP], [PEDIDO].",entrega,"",negativo,0,preenchido via demo
+demo_olist_002234,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_000534,3.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000420,3.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000459,3.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000332,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_000990,3.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000136,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_001189,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_002331,3.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000506,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_002321,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_000222,3.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000089,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_000261,3.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001785,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_000637,3.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001326,3.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001181,3.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002240,3.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro. Moro na [ENDERECO], [CEP], [PEDIDO].",entrega,"",negativo,0,preenchido via demo
+demo_olist_000300,3.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001145,3.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa. Meu nome é [PESSOA], CPF [CPF], telefone [TELEFONE].",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001192,3.0,"Produto veio quebrado e com defeito logo no primeiro uso, qualidade péssima.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001503,3.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001323,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_001822,3.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000901,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_000426,3.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_000885,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_001630,3.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002005,3.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000121,3.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002164,3.0,"Nota fiscal veio com valor errado, péssimo custo-benefício.",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_000169,3.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001206,3.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000319,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_001197,3.0,"Compra normal, tudo ok dentro do padrão.",outros,"",neutro,0,preenchido via demo
+demo_olist_001348,3.0,Achei o preço muito caro pelo que oferece e ainda teve cobrança errada na fatura.,preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_000100,3.0,"Nota fiscal veio com valor errado, péssimo custo-benefício.",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_000749,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_000496,3.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001770,3.0,"Veio danificado e faltando peça, qualidade horrível.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_002151,3.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000038,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_002115,3.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001544,3.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000366,3.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_002446,3.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_002496,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_000054,3.0,Achei o preço muito caro pelo que oferece e ainda teve cobrança errada na fatura.,preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_002106,3.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001928,3.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_001215,3.0,"Não funciona direito, parece falsificado, dinheiro jogado fora.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_001990,3.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento. Fale com [PESSOA] pelo contato [EMAIL].,entrega,"",negativo,0,preenchido via demo
+demo_olist_002179,3.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001535,3.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001441,3.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_000953,3.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000566,3.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002422,3.0,"Recebi o pedido conforme esperado, nada a destacar.",outros,"",neutro,0,preenchido via demo
+demo_olist_001743,3.0,"Caixa chegou toda amassada e rasgada, embalagem sem nenhuma proteção.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_000388,3.0,"Produto veio quebrado e com defeito logo no primeiro uso, qualidade péssima.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000002,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001878,5.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
+demo_olist_002154,4.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_002049,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001023,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002423,4.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001071,5.0,"Transportadora demorou demais, tive que esperar quase um mês pelo frete caro.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002238,5.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_002055,5.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_000122,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001501,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001327,5.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_000692,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_000035,5.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_000714,4.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000478,5.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_000242,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_002086,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_002480,5.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_000999,4.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000755,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000148,5.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000432,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000275,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001762,5.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_001909,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001388,4.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado. Podem me ligar no [TELEFONE] ou mandar email para [EMAIL].",atendimento,"",positivo,0,preenchido via demo
+demo_olist_000517,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000218,5.0,"Produto excelente, acabamento perfeito e funciona super bem! Fale com [PESSOA] pelo contato [EMAIL].",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002421,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001654,5.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_001666,5.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000084,5.0,"Produto veio quebrado e com defeito logo no primeiro uso, qualidade péssima.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000989,4.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000910,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001099,5.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_002329,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001284,5.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
+demo_olist_001134,4.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001347,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002041,5.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
+demo_olist_002302,5.0,"Chegou super rápido... só que em outro século né, que piada essa transportadora.",entrega,"",negativo,1,preenchido via demo
+demo_olist_000716,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002301,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_002387,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_002428,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_000884,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_001003,5.0,"Vendedor não responde contato para troca, suporte péssimo e difícil cancelar.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000476,4.0,"Suporte super atencioso, resolveram minha troca sem burocracia.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_002204,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000348,4.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_000416,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_002418,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001540,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001304,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000200,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000708,5.0,"Veio danificado e faltando peça, qualidade horrível.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000103,5.0,"Suporte super atencioso, resolveram minha troca sem burocracia.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_001202,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000298,5.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
+demo_olist_002314,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_002147,5.0,"Suporte super atencioso, resolveram minha troca sem burocracia.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_001451,4.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000256,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000436,4.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000652,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001698,4.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001498,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000993,4.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
+demo_olist_000328,4.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000250,5.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_002262,5.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_001518,4.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001811,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000535,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001528,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001271,5.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_000135,5.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
+demo_olist_000641,5.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
+demo_olist_000658,5.0,"Nota 10 pra enrolação do SAC, adorei esperar duas semanas sem resposta, só que não.",atendimento,"",negativo,1,preenchido via demo
+demo_olist_000621,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001270,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001661,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001644,5.0,"Demorou horrores para chegar, prazo completamente desrespeitado.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000903,5.0,"Lacre da embalagem estava violado, faltou plástico-bolha na caixa.",embalagem,"",negativo,0,preenchido via demo
+demo_olist_001887,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001242,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001758,5.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_002309,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000209,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001884,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_002350,4.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000327,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000543,5.0,"Entrega péssima, prazo estourado e ainda não chegou na minha casa. Moro na [ENDERECO], [CEP], [PEDIDO].",entrega,"",negativo,0,preenchido via demo
+demo_olist_001980,4.0,"Ótimo material, exatamente como na foto e muito resistente. Moro na [ENDERECO], [CEP], [PEDIDO].",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000699,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001397,5.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_000181,5.0,"Nota fiscal veio com valor errado, péssimo custo-benefício.",preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_000577,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001610,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_001309,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000870,4.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002015,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_001449,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_001733,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002155,5.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
+demo_olist_000206,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001754,5.0,Meu pedido atrasou mais de 15 dias e os Correios não atualizam o rastreamento.,entrega,"",negativo,0,preenchido via demo
+demo_olist_002221,4.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_000312,5.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_001510,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_000554,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000112,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001781,5.0,"Material muito frágil, diferente da foto do anúncio e cor errada.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_002265,4.0,"Suporte super atencioso, resolveram minha troca sem burocracia.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_002019,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002357,4.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_000685,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora. Podem me ligar no [TELEFONE] ou mandar email para [EMAIL].",entrega,"",positivo,0,preenchido via demo
+demo_olist_001436,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001214,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_001140,5.0,Achei o preço muito caro pelo que oferece e ainda teve cobrança errada na fatura.,preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_000610,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002028,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000151,5.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_002260,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000150,5.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_001947,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000746,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000572,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001001,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001331,4.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_002258,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito. Fale com [PESSOA] pelo contato [EMAIL].",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001380,5.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
+demo_olist_000216,5.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000536,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000185,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_002098,4.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000447,4.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_000914,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000943,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000334,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002432,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_002094,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001617,4.0,"Suporte super atencioso, resolveram minha troca sem burocracia.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_001788,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001137,5.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
+demo_olist_002339,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002297,5.0,"Pedido extraviado na entrega, ninguém resolve o atraso no envio.",entrega,"",negativo,0,preenchido via demo
+demo_olist_000408,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001645,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001995,5.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
+demo_olist_002231,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000194,4.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000650,4.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_002277,4.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002484,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001029,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000959,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000504,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001725,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_000427,5.0,"Suporte super atencioso, resolveram minha troca sem burocracia.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_000961,4.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_000377,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000461,4.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000837,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000795,4.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001452,5.0,"Produto veio quebrado e com defeito logo no primeiro uso, qualidade péssima.",qualidade_produto,"",negativo,0,preenchido via demo
+demo_olist_000373,5.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_000818,5.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_000085,5.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_000766,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000606,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002029,4.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso. Fale com [PESSOA] pelo contato [EMAIL].",entrega,"",positivo,0,preenchido via demo
+demo_olist_000592,4.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_000007,4.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001640,5.0,"Atendimento do SAC é um descaso, pedi devolução e reembolso e ninguém responde.",atendimento,"",negativo,0,preenchido via demo
+demo_olist_000448,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002139,5.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_001582,5.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_000005,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_002100,4.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001608,5.0,"Muito bem embalado, caixa intacta com bastante proteção.",embalagem,"",positivo,0,preenchido via demo
+demo_olist_002110,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001627,5.0,Achei o preço muito caro pelo que oferece e ainda teve cobrança errada na fatura.,preco_cobranca,"",negativo,0,preenchido via demo
+demo_olist_000970,5.0,"Atendimento excelente, o vendedor tirou todas as dúvidas rápido e educado.",atendimento,"",positivo,0,preenchido via demo
+demo_olist_000591,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000153,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001394,5.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_002021,4.0,"Entrega super rápida, chegou antes do prazo combinado!",entrega,"",positivo,0,preenchido via demo
+demo_olist_000833,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000058,5.0,"Ótimo material, exatamente como na foto e muito resistente.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001650,4.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000565,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_001377,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000160,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_002353,5.0,"Adorei a qualidade, superou minhas expectativas, recomendo muito.",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000308,5.0,"Produto excelente, acabamento perfeito e funciona super bem!",qualidade_produto,"",positivo,0,preenchido via demo
+demo_olist_000526,4.0,"Recebi tudo direitinho e muito rápido, parabéns à transportadora.",entrega,"",positivo,0,preenchido via demo
+demo_olist_001566,5.0,"Frete valeu a pena, chegou em 3 dias sem nenhum atraso.",entrega,"",positivo,0,preenchido via demo
+demo_olist_000455,5.0,"Preço justo e ótimo custo-benefício, valeu muito o desconto!",preco_cobranca,"",positivo,0,preenchido via demo
