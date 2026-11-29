@@ -65,11 +65,38 @@ class LLMClient:
     def enabled(self) -> bool:
         return self.env.llm_provider.lower() not in ("disabled", "none", "offline", "")
 
+    def check_connection(self) -> dict[str, Any]:
+        """Testa conectividade básica com o provedor LLM configurado."""
+        if not self.enabled:
+            return {"status": "disabled", "provider": self.env.llm_provider, "model": self.env.llm_model}
+        if self.env.llm_provider.lower() == "ollama":
+            url = f"{self.env.ollama_api_base.rstrip('/')}/api/tags"
+            with httpx.Client(timeout=10.0) as client:
+                resp = client.get(url)
+                resp.raise_for_status()
+                models = [m.get("name") for m in resp.json().get("models", [])]
+            target = self.env.llm_model.removeprefix("ollama/")
+            return {
+                "status": "ok",
+                "provider": "ollama",
+                "model": target,
+                "model_available": target in models,
+                "installed_models": models,
+            }
+        # Teste rápido via complete_json para provedores em nuvem
+        probe = self.complete_json(
+            system_prompt="Responda apenas em JSON com {'ok': true}.",
+            user_prompt="ping",
+            fallback_payload={"ok": False},
+        )
+        return {"status": "ok" if probe.get("ok") else "fallback", "provider": self.env.llm_provider, "model": self.env.llm_model}
+
     def complete_json(
         self,
         system_prompt: str,
         user_prompt: str,
         fallback_payload: dict[str, Any],
+        json_schema: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Executa chamada estruturada em JSON com guarda LGPD; usa fallback se offline."""
         if self.block_on_pii:
@@ -86,7 +113,9 @@ class LLMClient:
         provider = self.env.llm_provider.lower()
         try:
             if provider == "ollama":
-                return self._call_ollama_json(system_prompt, user_prompt, in_est, fallback_payload)
+                return self._call_ollama_json(
+                    system_prompt, user_prompt, in_est, fallback_payload, json_schema=json_schema
+                )
             return self._call_litellm_json(system_prompt, user_prompt, in_est, fallback_payload)
         except Exception:
             out_est = estimate_tokens(json.dumps(fallback_payload, ensure_ascii=False))
@@ -99,19 +128,28 @@ class LLMClient:
         user_prompt: str,
         in_est: int,
         fallback_payload: dict[str, Any],
+        json_schema: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         model_name = self.env.llm_model.removeprefix("ollama/")
         url = f"{self.env.ollama_api_base.rstrip('/')}/api/chat"
+        # Deriva schema estrito a partir do fallback_payload quando não explicitado
+        fmt: Any = json_schema or {
+            "type": "object",
+            "properties": {k: {} for k in fallback_payload},
+            "required": list(fallback_payload.keys()),
+        }
         payload = {
             "model": model_name,
-            "format": "json",
+            "format": fmt,
             "stream": False,
+            "think": False,
+            "options": {"temperature": 0.0},
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
         }
-        with httpx.Client(timeout=45.0) as client:
+        with httpx.Client(timeout=120.0) as client:
             resp = client.post(url, json=payload)
             resp.raise_for_status()
             data = resp.json()

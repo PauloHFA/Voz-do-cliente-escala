@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import tempfile
 import unicodedata
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -91,14 +93,37 @@ def ingest_consumidor_gov(
     output_path: Path | None = None,
     mode: ExecutionMode = "portfolio",
 ) -> tuple[pl.DataFrame, dict[str, Any]]:
-    """Ingere CSV(s) do Consumidor.gov.br e agrega indicadores setoriais por período/UF/aspecto."""
+    """Ingere CSV(s) ou ZIP(s) do Consumidor.gov.br e agrega indicadores setoriais por período/UF/aspecto."""
     validate_dataset_license("consumidor_gov", mode=mode)
     taxonomy = load_taxonomy()
 
-    csv_files = sorted(input_path.glob("*.csv")) if input_path.is_dir() else [input_path]
-    if not csv_files:
-        raise FileNotFoundError(f"Nenhum CSV do Consumidor.gov.br encontrado em {input_path}")
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        tmp_path = Path(tmp_dir)
+        raw_items = sorted(input_path.glob("*")) if input_path.is_dir() else [input_path]
+        csv_files: list[Path] = []
+        for item in raw_items:
+            if item.suffix.lower() == ".csv":
+                csv_files.append(item)
+            elif item.suffix.lower() == ".zip":
+                with zipfile.ZipFile(item, "r") as zf:
+                    for member in zf.namelist():
+                        if member.lower().endswith(".csv"):
+                            extracted = Path(zf.extract(member, path=tmp_path))
+                            csv_files.append(extracted)
 
+        if not csv_files:
+            raise FileNotFoundError(
+                f"Nenhum arquivo CSV ou ZIP do Consumidor.gov.br encontrado em {input_path}"
+            )
+
+        return _ingest_consumidor_csv_list(csv_files, taxonomy, output_path)
+
+
+def _ingest_consumidor_csv_list(
+    csv_files: list[Path],
+    taxonomy: dict[str, Any],
+    output_path: Path | None,
+) -> tuple[pl.DataFrame, dict[str, Any]]:
     dictionary_report = inspect_consumidor_gov_dictionary(csv_files[0])
     sep = dictionary_report["separator"]
 

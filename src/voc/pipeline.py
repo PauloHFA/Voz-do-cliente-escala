@@ -19,6 +19,7 @@ from voc.insights.alerts import (
     extract_top_findings,
     synthesize_root_causes,
 )
+from voc.insights.notifier import export_alerts_markdown
 from voc.privacy.pii import PIIScrubber
 from voc.topics.discovery import TopicModeler
 from voc.utils.llm import LLMClient
@@ -142,6 +143,11 @@ def run_full_pipeline(
     (output_dir / "alerts.json").write_text(
         json.dumps([a.model_dump() for a in alerts], ensure_ascii=False, indent=2),
         encoding="utf-8",
+    )
+    export_alerts_markdown(
+        alerts,
+        output_md=output_dir / "alerts_digest.md",
+        sample_bias_disclaimer=cfg.get("project", {}).get("sample_bias_disclaimer", ""),
     )
     (output_dir / "findings.json").write_text(
         json.dumps(findings, ensure_ascii=False, indent=2),

@@ -12,16 +12,24 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from voc.config import get_project_root, load_pipeline_config
+from voc.config import EnvSettings, get_project_root, load_pipeline_config
 from voc.evaluation.benchmark import run_volume_stress_test
 from voc.evaluation.golden_set import create_golden_sample
 from voc.ingestion.amazon import ingest_amazon_sample
+from voc.ingestion.client_csv import ingest_client_file
 from voc.ingestion.consumidor_gov import ingest_consumidor_gov
 from voc.ingestion.demo_data import generate_demo_consumidor_gov, generate_demo_reviews
+from voc.ingestion.downloader import (
+    download_amazon_2023_sample,
+    download_consumidor_gov_latest,
+    download_olist_kaggle,
+)
 from voc.ingestion.olist import ingest_olist
+from voc.insights.notifier import dispatch_alerts_webhook, export_alerts_markdown
 from voc.pipeline import run_full_pipeline
 from voc.privacy.pii import PIIScrubber
-from voc.schemas import ExecutionMode
+from voc.schemas import AlertEvent, ExecutionMode
+from voc.utils.llm import LLMClient
 
 app = typer.Typer(
     name="voc",
@@ -115,6 +123,39 @@ def cmd_demo(
     )
 
 
+@app.command("download-amazon")
+def cmd_download_amazon(
+    category: str = typer.Option("Gift_Cards", help="Categoria da Amazon Reviews 2023."),
+    max_rows: int = typer.Option(100_000, help="Máximo de linhas baixadas via streaming."),
+    output: Path = typer.Option(Path("data/raw/amazon/amazon_sample.jsonl")),
+) -> None:
+    """Baixa recorte controlado da Amazon Reviews 2023 via streaming gzip."""
+    info = download_amazon_2023_sample(output_jsonl=output, category=category, max_rows=max_rows)
+    console.print("[green]Recorte Amazon 2023 baixado com sucesso![/green]")
+    console.print_json(json.dumps(info, ensure_ascii=False))
+
+
+@app.command("download-consumidor")
+def cmd_download_consumidor(
+    output_dir: Path = typer.Option(Path("data/raw/consumidor_gov")),
+    max_files: int = typer.Option(1, help="Quantidade de arquivos mensais mais recentes."),
+) -> None:
+    """Consulta a API oficial do dados.mj.gov.br e baixa CSV(s) do Consumidor.gov.br."""
+    info = download_consumidor_gov_latest(output_dir=output_dir, max_files=max_files)
+    console.print("[green]Consumidor.gov.br baixado com sucesso![/green]")
+    console.print_json(json.dumps(info, ensure_ascii=False))
+
+
+@app.command("download-olist")
+def cmd_download_olist(
+    output_dir: Path = typer.Option(Path("data/raw/olist")),
+) -> None:
+    """Baixa o dataset Olist via Kaggle CLI/API (requer ~/.kaggle/kaggle.json)."""
+    info = download_olist_kaggle(output_dir=output_dir)
+    console.print("[green]Olist baixado com sucesso![/green]")
+    console.print_json(json.dumps(info, ensure_ascii=False))
+
+
 @app.command("ingest-olist")
 def cmd_ingest_olist(
     raw_dir: Path = typer.Option(Path("data/raw/olist"), help="Pasta com CSVs do Olist."),
@@ -125,6 +166,32 @@ def cmd_ingest_olist(
     """Ingere CSVs oficiais do Olist (Kaggle) para o schema canônico."""
     df = ingest_olist(raw_dir=raw_dir, output_path=output, mode=mode, only_with_text=only_with_text)
     console.print(f"[green]Olist ingerido com sucesso:[/green] {df.height:,} avaliações -> {output}")
+
+
+@app.command("ingest-client")
+def cmd_ingest_client(
+    input_path: Path = typer.Argument(..., help="CSV ou Parquet exportado pelo cliente (SAC/NPS)."),
+    output: Path = typer.Option(Path("data/interim/client_canonical.parquet")),
+    text_col: str = typer.Option("comentario", help="Nome da coluna de texto livre."),
+    rating_col: str | None = typer.Option("nota", help="Coluna de nota numérica (opcional)."),
+    date_col: str | None = typer.Option("data", help="Coluna de data (opcional)."),
+    state_col: str | None = typer.Option("uf", help="Coluna de UF (opcional)."),
+    category_col: str | None = typer.Option("categoria", help="Coluna de categoria (opcional)."),
+    company: str = typer.Option("Cliente", help="Nome da empresa/marca."),
+) -> None:
+    """Ingere dados proprietários do cliente em modo produção (comercializável)."""
+    df = ingest_client_file(
+        input_path=input_path,
+        output_path=output,
+        text_col=text_col,
+        rating_col=rating_col,
+        date_col=date_col,
+        state_col=state_col,
+        category_col=category_col,
+        company_name=company,
+        mode="production",
+    )
+    console.print(f"[green]Base do cliente ingerida:[/green] {df.height:,} registros -> {output}")
 
 
 @app.command("ingest-consumidor")
@@ -152,7 +219,7 @@ def cmd_golden_sample(
     sampled = create_golden_sample(df, output_csv=output_csv, n_samples=n_samples)
     console.print(
         f"[green]Conjunto de ouro gerado:[/green] {sampled.height} linhas -> {output_csv}\n"
-        "Consulte docs/ANNOTATION_GUIDE.md para rotular."
+        "Use `uv run voc labeler` para rotular pela interface web."
     )
 
 
@@ -198,7 +265,7 @@ def cmd_benchmark_volume(
         mode="benchmark",
     )
     stats = run_volume_stress_test(
-        source_df=pl.read_parquet(sample_parquet),
+        jsonl_path=jsonl_path,
         pipeline_config=cfg,
         target_rows=n_ingested,
         chunk_size=chunk_size,
@@ -209,11 +276,47 @@ def cmd_benchmark_volume(
     console.print_json(json.dumps(stats, ensure_ascii=False))
 
 
+@app.command("notify-alerts")
+def cmd_notify_alerts(
+    alerts_json: Path = typer.Option(Path("data/processed/alerts.json")),
+    webhook_url: str | None = typer.Option(None, help="URL do Webhook (Slack/Teams/HTTP)."),
+    min_severity: str = typer.Option("media"),
+    output_md: Path = typer.Option(Path("data/processed/alerts_digest.md")),
+) -> None:
+    """Exporta boletim Markdown de alertas e opcionalmente dispara para Webhook."""
+    raw = json.loads(alerts_json.read_text(encoding="utf-8"))
+    alerts = [AlertEvent(**item) for item in raw]
+    export_alerts_markdown(alerts, output_md=output_md)
+    console.print(f"[green]Boletim salvo em:[/green] {output_md}")
+    if webhook_url:
+        res = dispatch_alerts_webhook(alerts, webhook_url=webhook_url, min_severity=min_severity)
+        console.print_json(json.dumps(res, ensure_ascii=False))
+
+
+@app.command("check-llm")
+def cmd_check_llm() -> None:
+    """Verifica a conectividade com o provedor de LLM configurado (.env)."""
+    llm = LLMClient(env=EnvSettings())
+    status = llm.check_connection()
+    console.print_json(json.dumps(status, ensure_ascii=False))
+
+
 @app.command("dashboard")
 def cmd_dashboard(port: int = typer.Option(8501)) -> None:
     """Inicia o painel analítico interativo em Streamlit."""
     root = get_project_root()
     app_file = root / "app" / "dashboard.py"
+    subprocess.run(
+        [sys.executable, "-m", "streamlit", "run", str(app_file), "--server.port", str(port)],
+        check=True,
+    )
+
+
+@app.command("labeler")
+def cmd_labeler(port: int = typer.Option(8502)) -> None:
+    """Inicia a interface interativa para rotulagem do Conjunto de Ouro (500 avaliações)."""
+    root = get_project_root()
+    app_file = root / "app" / "labeler.py"
     subprocess.run(
         [sys.executable, "-m", "streamlit", "run", str(app_file), "--server.port", str(port)],
         check=True,
