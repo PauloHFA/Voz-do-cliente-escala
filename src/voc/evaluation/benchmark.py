@@ -44,13 +44,16 @@ def run_cost_benchmark(
     classifier = HybridABSAClassifier(config=cfg.get("classification"), llm_client=llm)
 
     t0 = time.perf_counter()
-    clean_df = (
-        scrubber.scrub_dataframe(sample_df)
-        if "text_clean" not in sample_df.columns
-        else sample_df
-    )
-    topic_df, _ = topic_modeler.fit_transform(clean_df)
-    pred_df = classifier.classify_dataframe(topic_df, allow_llm_fallback=True)
+    try:
+        clean_df = (
+            scrubber.scrub_dataframe(sample_df, text_col="text_raw")
+            if "text_raw" in sample_df.columns
+            else sample_df
+        )
+        topic_df, _ = topic_modeler.fit_transform(clean_df)
+        pred_df = classifier.classify_dataframe(topic_df, allow_llm_fallback=True)
+    finally:
+        llm.close()
     elapsed = max(0.001, time.perf_counter() - t0)
 
     n = pred_df.height
@@ -72,6 +75,7 @@ def run_cost_benchmark(
     scale_target = int(bench_cfg.get("target_scale_reviews", 1_000_000))
     scale_factor = scale_target / n
     token_reduction_pct = (1.0 - (hybrid_total / max(1, pure_total))) * 100.0
+    cost_reduction_pct = (1.0 - (hybrid_cost / max(1e-9, pure_cost))) * 100.0
 
     summary = CostSummary(
         sample_size=n,
@@ -84,6 +88,7 @@ def run_cost_benchmark(
         pure_llm_total_tokens=pure_total,
         pure_llm_cost_usd=round(pure_cost, 4),
         token_reduction_pct=round(token_reduction_pct, 2),
+        cost_reduction_pct=round(cost_reduction_pct, 2),
         projected_1m_hybrid_tokens=int(round(hybrid_total * scale_factor)),
         projected_1m_hybrid_cost_usd=round(hybrid_cost * scale_factor, 2),
         projected_1m_pure_llm_tokens=int(round(pure_total * scale_factor)),
@@ -103,9 +108,9 @@ def run_cost_benchmark(
 | Métrica | Pipeline Híbrido | Baseline LLM Puro (1-a-1) | Economia / Ganho |
 | :--- | ---: | ---: | ---: |
 | **Tokens na amostra ({summary.sample_size:,})** | {summary.hybrid_total_tokens:,} | {summary.pure_llm_total_tokens:,} | **-{summary.token_reduction_pct:.1f}%** |
-| **Custo estimado na amostra (USD)** | US\\${summary.hybrid_cost_usd:.4f} | US\\${summary.pure_llm_cost_usd:.4f} | **-{summary.token_reduction_pct:.1f}%** |
+| **Custo estimado na amostra (USD)** | US\\${summary.hybrid_cost_usd:.4f} | US\\${summary.pure_llm_cost_usd:.4f} | **-{summary.cost_reduction_pct:.1f}%** |
 | **Projeção 1.000.000 avaliações (tokens)** | {summary.projected_1m_hybrid_tokens:,} | {summary.projected_1m_pure_llm_tokens:,} | **-{summary.token_reduction_pct:.1f}%** |
-| **Projeção 1.000.000 avaliações (USD)** | US\\${summary.projected_1m_hybrid_cost_usd:,.2f} | US\\${summary.projected_1m_pure_llm_cost_usd:,.2f} | **-{summary.token_reduction_pct:.1f}%** |
+| **Projeção 1.000.000 avaliações (USD)** | US\\${summary.projected_1m_hybrid_cost_usd:,.2f} | US\\${summary.projected_1m_pure_llm_cost_usd:,.2f} | **-{summary.cost_reduction_pct:.1f}%** |
 
 ## Telemetria Operacional
 

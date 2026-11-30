@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import math
 from dataclasses import dataclass
 from typing import Any
@@ -12,19 +13,28 @@ import httpx
 from voc.config import EnvSettings
 from voc.privacy.pii import PIIScrubber
 
+logger = logging.getLogger(__name__)
+
 
 @dataclass
 class TokenTracker:
     calls: int = 0
+    failed_calls: int = 0
+    simulated_calls: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
     input_cost_per_1m: float = 0.15
     output_cost_per_1m: float = 0.60
 
-    def record(self, input_tokens: int, output_tokens: int) -> None:
+    def record(self, input_tokens: int, output_tokens: int, *, simulated: bool = False) -> None:
         self.calls += 1
+        if simulated:
+            self.simulated_calls += 1
         self.input_tokens += max(0, int(input_tokens))
         self.output_tokens += max(0, int(output_tokens))
+
+    def record_failure(self) -> None:
+        self.failed_calls += 1
 
     @property
     def total_tokens(self) -> int:
@@ -56,10 +66,20 @@ class LLMClient:
         self.env = env or EnvSettings()
         self.scrubber = scrubber or PIIScrubber()
         self.block_on_pii = block_on_pii
+        self._http_client: httpx.Client | None = None
         self.tracker = TokenTracker(
             input_cost_per_1m=self.env.llm_input_cost_per_1m,
             output_cost_per_1m=self.env.llm_output_cost_per_1m,
         )
+
+    def _get_http_client(self) -> httpx.Client:
+        if self._http_client is None or self._http_client.is_closed:
+            self._http_client = httpx.Client(timeout=120.0)
+        return self._http_client
+
+    def close(self) -> None:
+        if self._http_client is not None and not self._http_client.is_closed:
+            self._http_client.close()
 
     @property
     def enabled(self) -> bool:
@@ -68,13 +88,16 @@ class LLMClient:
     def check_connection(self) -> dict[str, Any]:
         """Testa conectividade básica com o provedor LLM configurado."""
         if not self.enabled:
-            return {"status": "disabled", "provider": self.env.llm_provider, "model": self.env.llm_model}
+            return {
+                "status": "disabled",
+                "provider": self.env.llm_provider,
+                "model": self.env.llm_model,
+            }
         if self.env.llm_provider.lower() == "ollama":
             url = f"{self.env.ollama_api_base.rstrip('/')}/api/tags"
-            with httpx.Client(timeout=10.0) as client:
-                resp = client.get(url)
-                resp.raise_for_status()
-                models = [m.get("name") for m in resp.json().get("models", [])]
+            resp = self._get_http_client().get(url, timeout=10.0)
+            resp.raise_for_status()
+            models = [m.get("name") for m in resp.json().get("models", [])]
             target = self.env.llm_model.removeprefix("ollama/")
             return {
                 "status": "ok",
@@ -83,13 +106,16 @@ class LLMClient:
                 "model_available": target in models,
                 "installed_models": models,
             }
-        # Teste rápido via complete_json para provedores em nuvem
         probe = self.complete_json(
             system_prompt="Responda apenas em JSON com {'ok': true}.",
             user_prompt="ping",
             fallback_payload={"ok": False},
         )
-        return {"status": "ok" if probe.get("ok") else "fallback", "provider": self.env.llm_provider, "model": self.env.llm_model}
+        return {
+            "status": "ok" if probe.get("ok") else "fallback",
+            "provider": self.env.llm_provider,
+            "model": self.env.llm_model,
+        }
 
     def complete_json(
         self,
@@ -98,16 +124,15 @@ class LLMClient:
         fallback_payload: dict[str, Any],
         json_schema: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Executa chamada estruturada em JSON com guarda LGPD; usa fallback se offline."""
+        """Executa chamada estruturada em JSON com guarda LGPD; usa fallback se offline ou em erro."""
         if self.block_on_pii:
             self.scrubber.assert_safe_for_llm(user_prompt)
 
         in_est = estimate_tokens(system_prompt) + estimate_tokens(user_prompt)
 
         if not self.enabled:
-            # Contabiliza tokens estimados apenas para simulação transparente de orçamento
             out_est = estimate_tokens(json.dumps(fallback_payload, ensure_ascii=False))
-            self.tracker.record(in_est, out_est)
+            self.tracker.record(in_est, out_est, simulated=True)
             return fallback_payload
 
         provider = self.env.llm_provider.lower()
@@ -117,9 +142,14 @@ class LLMClient:
                     system_prompt, user_prompt, in_est, fallback_payload, json_schema=json_schema
                 )
             return self._call_litellm_json(system_prompt, user_prompt, in_est, fallback_payload)
-        except Exception:
-            out_est = estimate_tokens(json.dumps(fallback_payload, ensure_ascii=False))
-            self.tracker.record(in_est, out_est)
+        except Exception as exc:
+            self.tracker.record_failure()
+            logger.warning(
+                "Falha na chamada LLM (%s / %s): %s. Aplicando fallback determinístico.",
+                provider,
+                self.env.llm_model,
+                exc,
+            )
             return fallback_payload
 
     def _call_ollama_json(
@@ -132,7 +162,6 @@ class LLMClient:
     ) -> dict[str, Any]:
         model_name = self.env.llm_model.removeprefix("ollama/")
         url = f"{self.env.ollama_api_base.rstrip('/')}/api/chat"
-        # Deriva schema estrito a partir do fallback_payload quando não explicitado
         fmt: Any = json_schema or {
             "type": "object",
             "properties": {k: {} for k in fallback_payload},
@@ -149,16 +178,18 @@ class LLMClient:
                 {"role": "user", "content": user_prompt},
             ],
         }
-        with httpx.Client(timeout=120.0) as client:
-            resp = client.post(url, json=payload)
-            resp.raise_for_status()
-            data = resp.json()
+        resp = self._get_http_client().post(url, json=payload)
+        resp.raise_for_status()
+        data = resp.json()
         content = data.get("message", {}).get("content", "")
         in_tok = int(data.get("prompt_eval_count") or in_est)
         out_tok = int(data.get("eval_count") or estimate_tokens(content))
         self.tracker.record(in_tok, out_tok)
         parsed = json.loads(content)
-        return parsed if isinstance(parsed, dict) else fallback_payload
+        if not isinstance(parsed, dict):
+            self.tracker.record_failure()
+            return fallback_payload
+        return parsed
 
     def _call_litellm_json(
         self,
@@ -184,4 +215,7 @@ class LLMClient:
         out_tok = int(getattr(usage, "completion_tokens", None) or estimate_tokens(content))
         self.tracker.record(in_tok, out_tok)
         parsed = json.loads(content)
-        return parsed if isinstance(parsed, dict) else fallback_payload
+        if not isinstance(parsed, dict):
+            self.tracker.record_failure()
+            return fallback_payload
+        return parsed

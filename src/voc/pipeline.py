@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import polars as pl
+from sklearn.model_selection import train_test_split
 
 from voc.classification.hybrid_absa import HybridABSAClassifier
 from voc.config import EnvSettings, get_project_root, load_pipeline_config, load_taxonomy
@@ -55,81 +56,106 @@ def run_full_pipeline(
         block_on_pii=bool(cfg.get("privacy", {}).get("block_llm_on_unredacted_pii", True)),
     )
 
-    # 2. Descoberta de temas + nomeação taxonômica via LLM (somente 1 chamada por cluster)
-    topic_modeler = TopicModeler(
-        config=cfg.get("topics", {}),
-        taxonomy=taxonomy,
-        llm_client=llm,
-        seed=int(cfg.get("project", {}).get("random_seed", 42)),
-    )
-    df_topics, topic_summaries = topic_modeler.fit_transform(df_clean, text_col="text_clean")
-
-    # 3. Classificação híbrida em lote (ABSA) + fallback LLM por confiança/sarcasmo
-    clf = HybridABSAClassifier(
-        config=cfg.get("classification", {}),
-        taxonomy=taxonomy,
-        llm_client=llm,
-    )
-
-    golden_df: pl.DataFrame | None = None
-    if golden_csv is not None and golden_csv.exists():
-        golden_df = pl.read_csv(golden_csv)
-        labeled = golden_df.filter(
-            (pl.col("true_aspect").cast(pl.Utf8).str.len_chars() > 0)
-            & (pl.col("true_sentiment").cast(pl.Utf8).str.len_chars() > 0)
+    seed = int(cfg.get("project", {}).get("random_seed", 42))
+    try:
+        # 2. Descoberta de temas + nomeação taxonômica via LLM (somente 1 chamada por cluster)
+        topic_modeler = TopicModeler(
+            config=cfg.get("topics", {}),
+            taxonomy=taxonomy,
+            llm_client=llm,
+            seed=seed,
         )
-        if train_on_golden_split and labeled.height >= 60:
-            # Usa 60% para ajuste supervisionado e reserva 40% para avaliação sem vazamento
-            split_idx = int(labeled.height * 0.60)
-            train_part = labeled.head(split_idx)
-            golden_df = labeled.slice(split_idx)
-            clf.fit(
-                texts=train_part["text_clean"].cast(pl.Utf8).to_list(),
-                aspects=train_part["true_aspect"].cast(pl.Utf8).to_list(),
-                sentiments=train_part["true_sentiment"].cast(pl.Utf8).to_list(),
+        df_topics, topic_summaries = topic_modeler.fit_transform(df_clean, text_col="text_clean")
+
+        # 3. Classificação híbrida em lote (ABSA) + fallback LLM por confiança/sarcasmo
+        clf = HybridABSAClassifier(
+            config=cfg.get("classification", {}),
+            taxonomy=taxonomy,
+            llm_client=llm,
+        )
+
+        golden_df: pl.DataFrame | None = None
+        if golden_csv is not None and golden_csv.exists():
+            golden_df = pl.read_csv(golden_csv)
+            labeled = golden_df.filter(
+                (pl.col("true_aspect").cast(pl.Utf8).str.len_chars() > 0)
+                & (pl.col("true_sentiment").cast(pl.Utf8).str.len_chars() > 0)
             )
+            if train_on_golden_split and labeled.height >= 60:
+                # Split estratificado (60% treino / 40% avaliação hold-out) para evitar viés por ordem de nota
+                indices = list(range(labeled.height))
+                strat_labels = [
+                    f"{a}|{s}"
+                    for a, s in zip(
+                        labeled["true_aspect"].cast(pl.Utf8).to_list(),
+                        labeled["true_sentiment"].cast(pl.Utf8).to_list(),
+                        strict=True,
+                    )
+                ]
+                try:
+                    train_idx, eval_idx = train_test_split(
+                        indices, test_size=0.40, random_state=seed, stratify=strat_labels
+                    )
+                except ValueError:
+                    train_idx, eval_idx = train_test_split(
+                        indices,
+                        test_size=0.40,
+                        random_state=seed,
+                        stratify=labeled["true_sentiment"].cast(pl.Utf8).to_list(),
+                    )
+                train_part = labeled[train_idx]
+                golden_df = labeled[eval_idx]
+                clf.fit(
+                    texts=train_part["text_clean"].cast(pl.Utf8).to_list(),
+                    aspects=train_part["true_aspect"].cast(pl.Utf8).to_list(),
+                    sentiments=train_part["true_sentiment"].cast(pl.Utf8).to_list(),
+                )
 
-    df_classified = clf.classify_dataframe(df_topics, text_col="text_clean", allow_llm_fallback=True)
-
-    # 4. Tendências, detecção de anomalias/alertas e síntese de causa-raiz via LLM
-    alerts = detect_anomalies_and_alerts(
-        df_classified,
-        config=cfg.get("alerts", {}),
-        taxonomy=taxonomy,
-    )
-    alerts = synthesize_root_causes(alerts, llm_client=llm)
-
-    consumidor_df: pl.DataFrame | None = None
-    if consumidor_parquet is not None and consumidor_parquet.exists():
-        consumidor_df = pl.read_parquet(consumidor_parquet)
-        consumidor_df.write_parquet(output_dir / "consumidor_gov_summary.parquet")
-
-    # 5. Extração dos 3 achados reais para o painel
-    findings = extract_top_findings(
-        df_classified,
-        alerts=alerts,
-        consumidor_df=consumidor_df,
-        taxonomy=taxonomy,
-    )
-
-    # 6. Avaliação no conjunto de ouro (quando disponível e rotulado)
-    eval_report: dict[str, Any] | None = None
-    if golden_df is not None:
-        try:
-            eval_report = evaluate_predictions(golden_df, df_classified)
-        except ValueError:
-            eval_report = None
-
-    # 7. Benchmark de custo (10k avaliações -> projeção 1M)
-    cost_summary = None
-    if run_benchmark:
-        bench_md = base / "docs" / "COST_BENCHMARK.md"
-        cost_summary = run_cost_benchmark(
-            df_clean,
-            pipeline_config=cfg,
-            sample_size=benchmark_sample_size,
-            output_md=bench_md,
+        df_classified = clf.classify_dataframe(
+            df_topics, text_col="text_clean", allow_llm_fallback=True
         )
+
+        # 4. Tendências, detecção de anomalias/alertas e síntese de causa-raiz via LLM
+        alerts = detect_anomalies_and_alerts(
+            df_classified,
+            config=cfg.get("alerts", {}),
+            taxonomy=taxonomy,
+        )
+        alerts = synthesize_root_causes(alerts, llm_client=llm)
+
+        consumidor_df: pl.DataFrame | None = None
+        if consumidor_parquet is not None and consumidor_parquet.exists():
+            consumidor_df = pl.read_parquet(consumidor_parquet)
+            consumidor_df.write_parquet(output_dir / "consumidor_gov_summary.parquet")
+
+        # 5. Extração dos 3 achados reais para o painel
+        findings = extract_top_findings(
+            df_classified,
+            alerts=alerts,
+            consumidor_df=consumidor_df,
+            taxonomy=taxonomy,
+        )
+
+        # 6. Avaliação no conjunto de ouro (quando disponível e rotulado)
+        eval_report: dict[str, Any] | None = None
+        if golden_df is not None:
+            try:
+                eval_report = evaluate_predictions(golden_df, df_classified)
+            except ValueError:
+                eval_report = None
+
+        # 7. Benchmark de custo (10k avaliações -> projeção 1M, incluindo etapa LGPD)
+        cost_summary = None
+        if run_benchmark:
+            bench_md = base / "docs" / "COST_BENCHMARK.md"
+            cost_summary = run_cost_benchmark(
+                df,
+                pipeline_config=cfg,
+                sample_size=benchmark_sample_size,
+                output_md=bench_md,
+            )
+    finally:
+        llm.close()
 
     # 8. Persistência segura: remove `text_raw` para garantir ZERO PII nas tabelas do painel
     publish_cols = [c for c in df_classified.columns if c != "text_raw"]
@@ -174,6 +200,7 @@ def run_full_pipeline(
         "llm_provider": env.llm_provider,
         "llm_model": env.llm_model,
         "pipeline_llm_calls": llm.tracker.calls,
+        "pipeline_llm_failed_calls": llm.tracker.failed_calls,
         "pipeline_total_tokens": llm.tracker.total_tokens,
         "alerts_detected": len(alerts),
         "sample_bias_disclaimer": cfg.get("project", {}).get("sample_bias_disclaimer", ""),

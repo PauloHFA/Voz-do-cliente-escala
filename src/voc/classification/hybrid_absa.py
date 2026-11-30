@@ -44,15 +44,29 @@ class HybridABSAClassifier:
         self.sarcasm_routes_to_llm = bool(self.config.get("sarcasm_routes_to_llm", True))
         self.backend = str(self.config.get("backend", "hybrid")).lower()
 
-        # Pré-normaliza vocabulário da taxonomia
-        self._aspect_keywords: dict[str, list[str]] = {}
+        # Pré-normaliza e compila regex com fronteira de palavra (\b) para evitar falsos positivos de substring
+        self._aspect_patterns: dict[str, list[re.Pattern[str]]] = {}
         for aspect, cfg in self.taxonomy.get("aspects", {}).items():
-            self._aspect_keywords[aspect] = [_normalize(k) for k in cfg.get("keywords", [])]
+            unique_terms = sorted({_normalize(k) for k in cfg.get("keywords", []) if _normalize(k)})
+            self._aspect_patterns[aspect] = [
+                re.compile(rf"\b{re.escape(term)}\b") for term in unique_terms
+            ]
 
         lex = self.taxonomy.get("sentiment_lexicon", {})
-        self._pos_words = [_normalize(w) for w in lex.get("positive", [])]
-        self._neg_words = [_normalize(w) for w in lex.get("negative", [])]
-        self._sarcasm_markers = [_normalize(w) for w in lex.get("sarcasm_markers", [])]
+        self._pos_patterns = [
+            re.compile(rf"\b{re.escape(w)}\b")
+            for w in sorted({_normalize(w) for w in lex.get("positive", []) if _normalize(w)})
+        ]
+        self._neg_patterns = [
+            re.compile(rf"\b{re.escape(w)}\b")
+            for w in sorted({_normalize(w) for w in lex.get("negative", []) if _normalize(w)})
+        ]
+        self._sarcasm_patterns = [
+            re.compile(rf"\b{re.escape(w)}\b")
+            for w in sorted({_normalize(w) for w in lex.get("sarcasm_markers", []) if _normalize(w)})
+        ]
+        self._praise_irony_re = re.compile(r"\b(?:parabens|otimo|excelente)\b")
+        self._bad_irony_re = re.compile(r"\b(?:lixo|enrolacao|demorou|seculo|atraso|nunca)\b")
 
         # Modelos supervisionados opcionais (treinados via .fit() no conjunto de ouro)
         self._vectorizer: TfidfVectorizer | None = None
@@ -81,12 +95,10 @@ class HybridABSAClassifier:
         return self
 
     def detect_sarcasm_or_slang(self, norm_text: str) -> bool:
-        if any(marker in norm_text for marker in self._sarcasm_markers):
+        if any(pat.search(norm_text) for pat in self._sarcasm_patterns):
             return True
-        # Padrão comum em PT-BR: elogio + expressão de atraso longo ou ironia com reticências
-        if ("parabens" in norm_text or "otimo" in norm_text or "excelente" in norm_text) and any(
-            bad in norm_text for bad in ("lixo", "enrolacao", "demorou", "seculo", "atraso", "nunca")
-        ):
+        # Padrão comum em PT-BR: elogio + expressão de atraso longo ou ironia
+        if self._praise_irony_re.search(norm_text) and self._bad_irony_re.search(norm_text):
             return True
         return False
 
@@ -97,12 +109,12 @@ class HybridABSAClassifier:
 
         is_sarcasm = self.detect_sarcasm_or_slang(norm)
 
-        # Pontuação de aspectos por correspondência de palavras-chave
+        # Pontuação de aspectos por correspondência exata de termo (\b...\b)
         aspect_scores: dict[str, int] = {}
-        for aspect, keywords in self._aspect_keywords.items():
-            if not keywords:
+        for aspect, patterns in self._aspect_patterns.items():
+            if not patterns:
                 continue
-            hits = sum(1 for kw in keywords if kw in norm)
+            hits = sum(1 for pat in patterns if pat.search(norm))
             if hits > 0:
                 aspect_scores[aspect] = hits
 
@@ -118,8 +130,8 @@ class HybridABSAClassifier:
             aspect_conf = 0.48
 
         # Pontuação de sentimento textual (totalmente independente da nota numérica!)
-        pos_hits = sum(1 for w in self._pos_words if w in norm)
-        neg_hits = sum(1 for w in self._neg_words if w in norm)
+        pos_hits = sum(1 for pat in self._pos_patterns if pat.search(norm))
+        neg_hits = sum(1 for pat in self._neg_patterns if pat.search(norm))
 
         # Inversão de negação simples ("não recomendo", "não gostei", "não funciona")
         if re.search(r"\bnao\s+(gostei|recomendo|funciona|chegou|recebi|vale|atende)", norm):

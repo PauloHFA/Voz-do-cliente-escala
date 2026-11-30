@@ -84,6 +84,7 @@ class CostSummary(BaseModel):
     pure_llm_total_tokens: int
     pure_llm_cost_usd: float
     token_reduction_pct: float
+    cost_reduction_pct: float
     projected_1m_hybrid_tokens: int
     projected_1m_hybrid_cost_usd: float
     projected_1m_pure_llm_tokens: int

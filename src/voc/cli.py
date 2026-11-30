@@ -252,22 +252,26 @@ def cmd_benchmark_volume(
     jsonl_path: Path = typer.Argument(..., help="Arquivo JSONL/JSONL.GZ da Amazon Reviews 2023."),
     max_rows: int = typer.Option(250_000, help="Total de avaliações no teste de escala."),
     chunk_size: int = typer.Option(50_000),
+    save_parquet: bool = typer.Option(
+        False, help="Opcionalmente também salva o recorte canônico em Parquet streaming."
+    ),
 ) -> None:
-    """Ingere recorte da Amazon Reviews 2023 e mede vazão em chunks."""
+    """Mede vazão e memória em streaming sobre um recorte da Amazon Reviews 2023 (leitura única)."""
     root = get_project_root()
     cfg = load_pipeline_config(root)
-    sample_parquet = root / "data" / "interim" / "amazon_sample.parquet"
-    n_ingested = ingest_amazon_sample(
-        jsonl_path=jsonl_path,
-        output_path=sample_parquet,
-        max_rows=max_rows,
-        chunk_size=chunk_size,
-        mode="benchmark",
-    )
+    if save_parquet:
+        sample_parquet = root / "data" / "interim" / "amazon_sample.parquet"
+        ingest_amazon_sample(
+            jsonl_path=jsonl_path,
+            output_path=sample_parquet,
+            max_rows=max_rows,
+            chunk_size=chunk_size,
+            mode="benchmark",
+        )
     stats = run_volume_stress_test(
         jsonl_path=jsonl_path,
         pipeline_config=cfg,
-        target_rows=n_ingested,
+        target_rows=max_rows,
         chunk_size=chunk_size,
     )
     out_json = root / "data" / "processed" / "volume_benchmark.json"

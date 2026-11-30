@@ -20,18 +20,28 @@ class ScrubResult:
     entities: list[str] = field(default_factory=list)
 
 
-# Padrões brasileiros de PII compilados
+# Padrões brasileiros de PII compilados (com fronteiras de palavra para evitar falsos positivos)
 _CPF_RE = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\b(?i:cpf\s*[:#-]?\s*)\d{11}\b")
 _CNPJ_RE = re.compile(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b")
 _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+# Telefone BR: exige DDD (+55 / (11) / 11 ) ou hífen explícito (98765-4321) para não confundir datas/IDs
 _PHONE_RE = re.compile(
-    r"(?:\+55\s*)?(?:\(?\d{2}\)?\s*)?(?:9\d{4}|\d{4})[-\s]?\d{4}\b"
+    r"(?:"
+    r"(?:\+55\s*)?(?:\(\d{2}\)\s*|\b\d{2}\s+)(?:9\d{4}|\d{4})[-\s]?\d{4}\b"
+    r"|"
+    r"\b(?:9\d{4}|\d{4})-\d{4}\b"
+    r")"
 )
 _CEP_RE = re.compile(r"\b(?i:cep\s*[:#-]?\s*)?\d{5}-\d{3}\b|\b(?i:cep\s*[:#-]?\s*)\d{8}\b")
+# Endereço: prioriza logradouro + número ou nomes capitalizados, sem engolir o restante da frase
 _ADDRESS_RE = re.compile(
-    r"\b(?:Rua|R\.|Avenida|Av\.|Alameda|Travessa|Estrada|Rodovia)\s+"
-    r"[A-ZÀ-Ýa-zà-ý0-9\s.'-]{3,50}(?:,\s*(?:n[º°o.]?\s*)?\d{1,5})?",
-    flags=re.IGNORECASE,
+    r"(?:"
+    r"\b(?i:Rua|R\.|Avenida|Av\.|Alameda|Travessa|Estrada|Rodovia)\s+"
+    r"[A-Za-zÀ-ÿ0-9.'-]+(?:\s+[A-Za-zÀ-ÿ0-9.'-]+){0,4},\s*(?i:n[º°o.]?\s*)?\d{1,5}\b"
+    r"|"
+    r"\b(?i:Rua|Avenida|Av\.|Alameda|Travessa|Rodovia)\s+"
+    r"[A-ZÀ-Ý][A-Za-zÀ-ÿ.'-]+(?:\s+(?:de|da|do|dos|das|e|[A-ZÀ-Ý][A-Za-zÀ-ÿ.'-]+)){0,4}\b"
+    r")"
 )
 _ORDER_RE = re.compile(
     r"\b(?:pedido|protocolo|chamado)\s*(?:n[º°o.]?|#|:)?\s*\d{5,14}\b",
@@ -125,7 +135,7 @@ class PIIScrubber:
         )
 
     def has_unredacted_pii(self, text: str) -> list[str]:
-        """Verifica se ainda há padrões de PII de alto risco sem máscara."""
+        """Verifica se ainda há padrões de PII brasileiro sem máscara antes do envio ao LLM."""
         found: list[str] = []
         if _CPF_RE.search(text):
             found.append("CPF")
@@ -135,6 +145,12 @@ class PIIScrubber:
             found.append("EMAIL")
         if _PHONE_RE.search(text):
             found.append("TELEFONE")
+        if _CEP_RE.search(text):
+            found.append("CEP")
+        if _ADDRESS_RE.search(text):
+            found.append("ENDERECO")
+        if _NAME_TRIGGER_RE.search(text):
+            found.append("PESSOA")
         return found
 
     def assert_safe_for_llm(self, text: str) -> None:
@@ -145,7 +161,7 @@ class PIIScrubber:
             )
 
     def scrub_dataframe(self, df: pl.DataFrame, text_col: str = "text_raw") -> pl.DataFrame:
-        """Aplica anonimização LGPD em lote e remove texto bruto sensível se desejado."""
+        """Aplica anonimização LGPD em lote gerando `text_clean` e contadores de redação."""
         texts = df[text_col].to_list()
         cleaned_list: list[str] = []
         counts: list[int] = []

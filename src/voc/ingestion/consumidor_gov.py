@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 import tempfile
 import unicodedata
 import zipfile
@@ -106,10 +107,22 @@ def ingest_consumidor_gov(
                 csv_files.append(item)
             elif item.suffix.lower() == ".zip":
                 with zipfile.ZipFile(item, "r") as zf:
-                    for member in zf.namelist():
-                        if member.lower().endswith(".csv"):
-                            extracted = Path(zf.extract(member, path=tmp_path))
-                            csv_files.append(extracted)
+                    for idx, info in enumerate(zf.infolist()):
+                        if info.is_dir() or not info.filename.lower().endswith(".csv"):
+                            continue
+                        member_path = Path(info.filename)
+                        if member_path.is_absolute() or ".." in member_path.parts:
+                            raise ValueError(
+                                f"Entrada insegura (Zip Slip) bloqueada no arquivo ZIP: {info.filename}"
+                            )
+                        safe_dest = (tmp_path / f"zip_{idx}_{member_path.name}").resolve()
+                        if not safe_dest.is_relative_to(tmp_path.resolve()):
+                            raise ValueError(
+                                f"Destino fora do diretório temporário bloqueado: {info.filename}"
+                            )
+                        with zf.open(info, "r") as src, safe_dest.open("wb") as dst:
+                            shutil.copyfileobj(src, dst)
+                        csv_files.append(safe_dest)
 
         if not csv_files:
             raise FileNotFoundError(

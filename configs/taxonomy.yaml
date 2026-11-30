@@ -145,6 +145,7 @@ sentiment_lexicon:
     - "rapido"
     - "rápido"
     - "antes do prazo"
+    - "dentro do prazo"
     - "superou"
     - "bom"
     - "boa"

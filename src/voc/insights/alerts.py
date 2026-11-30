@@ -35,20 +35,31 @@ def detect_anomalies_and_alerts(
     pct_thresh = float(cfg.get("pct_increase_threshold", 0.35))
     z_thresh = float(cfg.get("zscore_threshold", 1.8))
 
-    neg_df = df.filter(pl.col("sentiment") == "negativo")
-    if neg_df.height == 0:
+    if df.height == 0 or "created_at" not in df.columns:
         return []
 
-    neg_df = neg_df.with_columns(_period_expr(freq))
-    all_periods = sorted(neg_df["period"].unique().to_list())
+    df_with_period = df.with_columns(_period_expr(freq))
+    all_periods = sorted(
+        p for p in df_with_period["period"].unique().to_list() if p is not None
+    )
     if len(all_periods) < 3:
+        return []
+
+    neg_df = df_with_period.filter(pl.col("sentiment") == "negativo").with_columns(
+        pl.lit("Geral").alias("_overall")
+    )
+    if neg_df.height == 0:
         return []
 
     recent_periods = all_periods[-2:]
     alerts: list[AlertEvent] = []
     alert_idx = 0
 
-    for dim_col, dim_type in [("region", "region"), ("category", "category")]:
+    for dim_col, dim_type in [
+        ("region", "region"),
+        ("category", "category"),
+        ("_overall", "overall"),
+    ]:
         if dim_col not in neg_df.columns:
             continue
 
@@ -252,13 +263,16 @@ def extract_top_findings(
         }
     )
 
-    # Achado 3: Contexto Setorial (Consumidor.gov.br) ou Concentração de Aspectos Críticos
+    # Achado 3: Contexto Setorial (Consumidor.gov.br) com média ponderada por volume de tickets
     if consumidor_df is not None and consumidor_df.height > 0:
         sec_top = (
             consumidor_df.group_by("mapped_aspect")
             .agg(
                 pl.col("total_tickets").sum().alias("tickets"),
-                pl.col("resolved_rate").mean().alias("res_rate"),
+                (
+                    (pl.col("resolved_rate") * pl.col("total_tickets")).sum()
+                    / pl.col("total_tickets").sum()
+                ).alias("res_rate"),
             )
             .sort("tickets", descending=True)
         )

@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import polars as pl
+import pyarrow.parquet as pq
 
 from voc.ingestion.licenses import validate_dataset_license
 from voc.schemas import CANONICAL_REVIEW_COLUMNS, ExecutionMode
@@ -83,20 +84,29 @@ def ingest_amazon_sample(
     category: str = "amazon_sample",
     mode: ExecutionMode = "benchmark",
 ) -> int:
-    """Converte um recorte da Amazon Reviews 2023 para Parquet canônico."""
-    frames = list(
-        iter_amazon_chunks(
+    """Converte recorte da Amazon Reviews 2023 para Parquet canônico em streaming (RAM constante)."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    writer: pq.ParquetWriter | None = None
+    total_written = 0
+
+    try:
+        for chunk in iter_amazon_chunks(
             jsonl_path=jsonl_path,
             chunk_size=chunk_size,
             max_rows=max_rows,
             category=category,
             mode=mode,
-        )
-    )
-    if not frames:
+        ):
+            table = chunk.to_arrow()
+            if writer is None:
+                writer = pq.ParquetWriter(output_path, table.schema)
+            writer.write_table(table)
+            total_written += chunk.height
+    finally:
+        if writer is not None:
+            writer.close()
+
+    if total_written == 0:
         raise ValueError(f"Nenhum registro válido encontrado em {jsonl_path}")
 
-    df = pl.concat(frames, how="vertical")
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    df.write_parquet(output_path)
-    return df.height
+    return total_written

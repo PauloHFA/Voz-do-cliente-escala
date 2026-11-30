@@ -20,10 +20,31 @@ st.set_page_config(
 )
 
 
-def _load_json(path: Path) -> Any:
+@st.cache_data(show_spinner=False)
+def _load_json(path_str: str, mtime: float) -> Any:
+    _ = mtime
+    path = Path(path_str)
     if not path.exists():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+@st.cache_data(show_spinner=False)
+def _load_parquet(path_str: str, mtime: float) -> pl.DataFrame:
+    _ = mtime
+    return pl.read_parquet(path_str)
+
+
+def _cached_json(path: Path) -> Any:
+    if not path.exists():
+        return None
+    return _load_json(str(path), path.stat().st_mtime)
+
+
+def _cached_parquet(path: Path) -> pl.DataFrame | None:
+    if not path.exists():
+        return None
+    return _load_parquet(str(path), path.stat().st_mtime)
 
 
 def main() -> None:
@@ -48,17 +69,18 @@ def main() -> None:
         )
         st.stop()
 
-    meta = _load_json(processed_dir / "run_metadata.json") or {}
-    findings = _load_json(processed_dir / "findings.json") or []
-    alerts = _load_json(processed_dir / "alerts.json") or []
-    topics = _load_json(processed_dir / "topics.json") or []
-    eval_report = _load_json(processed_dir / "evaluation_report.json")
-    cost_bench = _load_json(processed_dir / "cost_benchmark.json")
-    vol_bench = _load_json(processed_dir / "volume_benchmark.json")
+    meta = _cached_json(processed_dir / "run_metadata.json") or {}
+    findings = _cached_json(processed_dir / "findings.json") or []
+    alerts = _cached_json(processed_dir / "alerts.json") or []
+    topics = _cached_json(processed_dir / "topics.json") or []
+    eval_report = _cached_json(processed_dir / "evaluation_report.json")
+    cost_bench = _cached_json(processed_dir / "cost_benchmark.json")
+    vol_bench = _cached_json(processed_dir / "volume_benchmark.json")
 
-    df = pl.read_parquet(reviews_file)
+    df = _cached_parquet(reviews_file)
+    assert df is not None
     consumidor_file = processed_dir / "consumidor_gov_summary.parquet"
-    consumidor_df = pl.read_parquet(consumidor_file) if consumidor_file.exists() else None
+    consumidor_df = _cached_parquet(consumidor_file)
 
     # Aviso obrigatório de viés de amostra (RNF-05) e governança de licenças
     disclaimer = meta.get(
@@ -278,21 +300,27 @@ def main() -> None:
                 )
                 st.plotly_chart(fig_c1, use_container_width=True)
             with c2:
-                by_seg = (
-                    cdf.groupby("segment", as_index=False)
-                    .agg(
-                        total_tickets=("total_tickets", "sum"),
-                        resolved_rate=("resolved_rate", "mean"),
-                        avg_rating=("avg_rating", "mean"),
-                    )
+                # Média ponderada por volume de tickets para evitar viés de grupos pequenos
+                cdf_w = cdf.assign(
+                    _res_w=cdf["resolved_rate"].fillna(0) * cdf["total_tickets"],
+                    _rat_w=cdf["avg_rating"].fillna(0) * cdf["total_tickets"],
+                    _rat_n=cdf["avg_rating"].notna().astype(int) * cdf["total_tickets"],
                 )
+                by_seg = cdf_w.groupby("segment", as_index=False).agg(
+                    total_tickets=("total_tickets", "sum"),
+                    _res_w=("_res_w", "sum"),
+                    _rat_w=("_rat_w", "sum"),
+                    _rat_n=("_rat_n", "sum"),
+                )
+                by_seg["resolved_rate"] = by_seg["_res_w"] / by_seg["total_tickets"].clip(lower=1)
+                by_seg["avg_rating"] = by_seg["_rat_w"] / by_seg["_rat_n"].clip(lower=1)
                 fig_c2 = px.scatter(
                     by_seg,
                     x="resolved_rate",
                     y="avg_rating",
                     size="total_tickets",
                     color="segment",
-                    title="Taxa de Resolução vs. Nota Média por Segmento",
+                    title="Taxa de Resolução vs. Nota Média por Segmento (Ponderado)",
                 )
                 st.plotly_chart(fig_c2, use_container_width=True)
             st.dataframe(cdf.head(30), use_container_width=True)
@@ -332,7 +360,11 @@ def main() -> None:
         st.subheader("Benchmark de Custos (Amostra 10k → Projeção 1 Milhão)")
         if cost_bench:
             b1, b2, b3, b4 = st.columns(4)
-            b1.metric("Economia de Tokens", f"{cost_bench['token_reduction_pct']:.1f}%")
+            cost_red = cost_bench.get("cost_reduction_pct", cost_bench["token_reduction_pct"])
+            b1.metric(
+                "Economia (Tokens / USD)",
+                f"-{cost_bench['token_reduction_pct']:.1f}% / -{cost_red:.1f}%",
+            )
             b2.metric("Fallback LLM", f"{cost_bench['llm_fallback_ratio'] * 100:.1f}%")
             b3.metric(
                 "Custo Híbrido (1M reviews)",

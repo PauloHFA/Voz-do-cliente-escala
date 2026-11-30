@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 import streamlit as st
 
@@ -28,15 +26,22 @@ def main() -> None:
         "Interface dedicada para rotular/revisar as ~500 avaliações anonimizadas conforme docs/ANNOTATION_GUIDE.md."
     )
 
-    default_csv = root / "data" / "golden_set" / "golden_set_500.csv"
-    csv_input = st.sidebar.text_input("Arquivo CSV do Golden Set", value=str(default_csv))
-    csv_path = Path(csv_input)
-
-    if not csv_path.exists():
+    golden_dir = (root / "data" / "golden_set").resolve()
+    available_csvs = sorted(golden_dir.glob("*.csv")) if golden_dir.exists() else []
+    if not available_csvs:
         st.warning(
-            f"Arquivo `{csv_path}` não encontrado. Gere a amostra estratificada primeiro com:\n\n"
+            "Nenhum arquivo `.csv` encontrado em `data/golden_set/`. Gere a amostra estratificada primeiro:\n\n"
             "`uv run voc golden-sample --input-parquet data/interim/olist_canonical.parquet`"
         )
+        st.stop()
+
+    selected_name = st.sidebar.selectbox(
+        "Arquivo CSV do Golden Set (data/golden_set/)",
+        [p.name for p in available_csvs],
+    )
+    csv_path = (golden_dir / selected_name).resolve()
+    if not csv_path.is_relative_to(golden_dir):
+        st.error("Caminho inválido fora de `data/golden_set/`.")
         st.stop()
 
     df = pd.read_csv(csv_path, keep_default_na=False)
@@ -59,6 +64,11 @@ def main() -> None:
     st.progress(done_cnt / max(1, total_cnt), text=f"Progresso: {done_cnt} / {total_cnt} rotuladas")
 
     only_unlabeled = st.sidebar.checkbox("Mostrar apenas pendentes", value=True)
+    ctx_key = (selected_name, only_unlabeled)
+    if st.session_state.get("labeler_ctx") != ctx_key:
+        st.session_state.labeler_ctx = ctx_key
+        st.session_state.labeler_pos = 0
+
     candidate_indices = df.index[~labeled_mask].tolist() if only_unlabeled else df.index.tolist()
 
     if not candidate_indices:
@@ -71,6 +81,7 @@ def main() -> None:
     pos = min(st.session_state.labeler_pos, len(candidate_indices) - 1)
     row_idx = candidate_indices[pos]
     row = df.loc[row_idx]
+    rev_id = str(row["review_id"])
 
     c_nav1, c_nav2, c_nav3 = st.columns([1, 2, 1])
     with c_nav1:
@@ -79,7 +90,7 @@ def main() -> None:
             st.rerun()
     with c_nav2:
         st.markdown(
-            f"**Item {pos + 1} de {len(candidate_indices)}** · `review_id`: `{row['review_id']}` · "
+            f"**Item {pos + 1} de {len(candidate_indices)}** · `review_id`: `{rev_id}` · "
             f"**Nota original:** `{row['rating']}` *(apenas referência — avalie só o texto!)*"
         )
     with c_nav3:
@@ -89,7 +100,8 @@ def main() -> None:
 
     st.info(f"**Comentário anonimizado:**\n\n{row['text_clean']}")
 
-    with st.form("label_form", clear_on_submit=False):
+    # Chave por review_id evita vazamento de estado de formulário entre avaliações consecutivas
+    with st.form(f"label_form_{rev_id}", clear_on_submit=False):
         col1, col2 = st.columns(2)
         with col1:
             curr_asp = str(row["true_aspect"]).strip()
@@ -98,6 +110,7 @@ def main() -> None:
                 "Aspecto Principal",
                 aspects,
                 index=asp_idx,
+                key=f"asp_{rev_id}",
                 format_func=lambda x: f"{aspect_labels.get(x, x)} ({x})",
             )
             curr_sec = [
@@ -109,6 +122,7 @@ def main() -> None:
                 "Aspectos Secundários (opcional)",
                 [a for a in aspects if a != sel_aspect],
                 default=[a for a in curr_sec if a != sel_aspect],
+                key=f"sec_{rev_id}",
             )
         with col2:
             curr_sent = str(row["true_sentiment"]).strip()
@@ -118,10 +132,19 @@ def main() -> None:
                 sentiments,
                 index=sent_idx,
                 horizontal=True,
+                key=f"sent_{rev_id}",
             )
             curr_sarc = str(row["is_sarcasm_or_slang"]).strip() in ("1", "True", "true")
-            is_sarcasm = st.checkbox("Contém sarcasmo, ironia ou gíria PT-BR?", value=curr_sarc)
-            notes = st.text_input("Observações (opcional)", value=str(row["notes"]))
+            is_sarcasm = st.checkbox(
+                "Contém sarcasmo, ironia ou gíria PT-BR?",
+                value=curr_sarc,
+                key=f"sarc_{rev_id}",
+            )
+            notes = st.text_input(
+                "Observações (opcional)",
+                value=str(row["notes"]),
+                key=f"notes_{rev_id}",
+            )
 
         submitted = st.form_submit_button("💾 Salvar e avançar", type="primary")
         if submitted:
@@ -133,7 +156,7 @@ def main() -> None:
             df.to_csv(csv_path, index=False)
             if not only_unlabeled:
                 st.session_state.labeler_pos = min(len(candidate_indices) - 1, pos + 1)
-            st.toast(f"Salvo: {row['review_id']} ({sel_aspect} / {sel_sentiment})")
+            st.toast(f"Salvo: {rev_id} ({sel_aspect} / {sel_sentiment})")
             st.rerun()
 
 
